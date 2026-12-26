@@ -172,8 +172,13 @@ afficherCatalogue();
 let panier: LignePanier[] = [];
 function ajouterAuPanier(produit: Produit): void {
     const ligne = panier.find(
+        
         (article) => article.produit.id === produit.id
-    );
+    )
+    if (produit.stock <= 0) {
+    alert("Ce produit est actuellement indisponible !");
+    return;
+};
 
     if (ligne) {
         if (ligne.quantite < produit.stock) {
