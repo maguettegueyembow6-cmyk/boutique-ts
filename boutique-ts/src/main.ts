@@ -197,8 +197,6 @@ function ajouterAuPanier(produit: Produit): void {
     afficherPanier();
     afficherCatalogue();
 }
-
-
     function afficherPanier(): void {
     listePanier.innerHTML = "";
 
@@ -207,7 +205,6 @@ function ajouterAuPanier(produit: Produit): void {
 
     panier.forEach((ligne) => {
         const element = document.createElement("li");
-
         const nom = document.createElement("span");
         nom.textContent = ligne.produit.nom;
 
