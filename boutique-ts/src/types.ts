@@ -10,6 +10,8 @@ nom: string;
 prix: number;
 categorie: Categorie;
 stock: number;
+images?: string[];
+description: string;
 };
 
 export type LignePanier = {

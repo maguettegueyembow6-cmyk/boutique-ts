@@ -9,8 +9,8 @@
   <body>
     <header class="entete">
       <h1>Mini-boutique</h1>
-      <p>Panier:
-        <span id="Compteur">0</span> article(s)
+      <p>
+        Panier : <span id="compteur">0</span> article(s)
       </p>
     </header>
     <main class="page">
@@ -31,6 +31,11 @@
       <aside class="panier">
         <h2>Mon panier</h2>
         <ul id="lignes-panier"></ul>
+        <p id="panier-vide">Votre panier est vide.</p>
+
+<button id="vider-panier" disabled>
+    Vider le panier
+</button>
         <p class="total">
           Total : <strong id="total">0 FCFA</strong>
         </p>
