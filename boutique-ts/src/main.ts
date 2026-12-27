@@ -205,7 +205,6 @@ function ajouterAuPanier(produit: Produit): void {
             quantite: 1
         });
     }
-
     afficherPanier();
     afficherCatalogue();
 }
@@ -219,10 +218,8 @@ function ajouterAuPanier(produit: Produit): void {
         const element = document.createElement("li");
         const nom = document.createElement("span");
         nom.textContent = ligne.produit.nom;
-
         const moins = document.createElement("button");
         moins.textContent = "-";
-
         moins.addEventListener("click", () => {
             if (ligne.quantite > 1) {
                 ligne.quantite--;
@@ -231,7 +228,6 @@ function ajouterAuPanier(produit: Produit): void {
                     article => article.produit.id !== ligne.produit.id
                 );
             }
-
             afficherPanier();
             afficherCatalogue();
         });
@@ -288,8 +284,6 @@ if (messagePanierVide && boutonViderPanier) {
     boutonViderPanier.disabled = panier.length === 0;
 }
 }
-
-
 const boutonVider = document.querySelector<HTMLButtonElement>("#vider-panier");
 
 if (boutonVider) {

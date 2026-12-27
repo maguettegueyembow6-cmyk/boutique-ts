@@ -12,7 +12,7 @@ export const catalogue: Produit[] = [
       "/images/boubou brodé.jpeg",
       "/images/boubou brodé1.jpeg",
     ],
-    description: "Magnifique boubou brodé, élégant et confortable, idéal pour vos sorties et occasions spéciales.",
+    description: "Magnifique boubou brodé, élégant et confortable, idéal pour vos sorties et occasions spéciales avec des jolies tissu.",
   },
   {
     id: 2,
@@ -64,7 +64,7 @@ export const catalogue: Produit[] = [
       "/images/sac1.jpeg",
       "/images/sac2.jpeg",
     ],
-    description: "Sac en wax au motif africain authentique, pratique et élégant, idéal pour compléter vos tenues.",
+    description: "Sac en wax au motif africain authentique, pratique et élégant, idéal pour compléter vos tenues avec des motifs extra-ordinaire.",
   },
   {
     id: 6,
@@ -77,7 +77,7 @@ export const catalogue: Produit[] = [
       "/images/panier1.jpeg",
       "/images/panier2.jpeg"
     ],
-    description: "Panier tressé artisanal, esthétique et résistant, idéal pour le rangement ou pour apporter une touche naturelle à votre décoration.", 
+    description: "Panier tressé artisanal, esthétique et résistant, idéal pour le rangement ou pour apporter une touche naturelle.", 
   },
 
 ];
