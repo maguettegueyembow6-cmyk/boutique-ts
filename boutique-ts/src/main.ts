@@ -170,6 +170,17 @@ function afficherCatalogue(): void {
 afficherCatalogue();
 //gestion du panier
 let panier: LignePanier[] = [];
+const panierEnregistre = localStorage.getItem("panier");
+
+if (panierEnregistre) {
+    try {
+        panier = JSON.parse(panierEnregistre) as LignePanier[];
+    } catch {
+        panier = [];
+        localStorage.removeItem("panier");
+    }
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
 let codePromoActif = false;
 function ajouterAuPanier(produit: Produit): void {
     const ligne = panier.find(
