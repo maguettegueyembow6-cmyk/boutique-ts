@@ -170,6 +170,7 @@ function afficherCatalogue(): void {
 afficherCatalogue();
 //gestion du panier
 let panier: LignePanier[] = [];
+let codePromoActif = false;
 function ajouterAuPanier(produit: Produit): void {
     const ligne = panier.find(
         
@@ -236,20 +237,37 @@ function ajouterAuPanier(produit: Produit): void {
             } else {
                 alert("Stock insuffisant !");
             }
-
             afficherPanier();
             afficherCatalogue();
         });
-
         element.append(nom, moins, quantite, plus);
-
         listePanier.appendChild(element);
-
         total += ligne.produit.prix * ligne.quantite;
         nombreArticles += ligne.quantite;
     });
 
     zoneTotal.textContent = formatPrix(total);
+    const sousTotal = total;
+
+let reduction = 0;
+
+if (codePromoActif) {
+    reduction = sousTotal * 0.10;
+}
+
+const fraisLivraison = sousTotal >= 30000 || sousTotal === 0 ? 0 : 2000;
+
+const totalFinal = sousTotal - reduction + fraisLivraison;
+
+const elementSousTotal = document.querySelector<HTMLElement>("#sous-total");
+const elementReduction = document.querySelector<HTMLElement>("#reduction");
+const elementFrais = document.querySelector<HTMLElement>("#frais-livraison");
+const elementTotalFinal = document.querySelector<HTMLElement>("#total-final");
+
+if (elementSousTotal) elementSousTotal.textContent = formatPrix(sousTotal);
+if (elementReduction) elementReduction.textContent = formatPrix(reduction);
+if (elementFrais) elementFrais.textContent = formatPrix(fraisLivraison);
+if (elementTotalFinal) elementTotalFinal.textContent = formatPrix(totalFinal);
     compteur.textContent = String(nombreArticles);
     const messagePanierVide = document.querySelector<HTMLParagraphElement>("#panier-vide");
 const boutonViderPanier = document.querySelector<HTMLButtonElement>("#vider-panier");
@@ -257,9 +275,6 @@ const boutonViderPanier = document.querySelector<HTMLButtonElement>("#vider-pani
 if (messagePanierVide && boutonViderPanier) {
     messagePanierVide.hidden = panier.length > 0;
     boutonViderPanier.disabled = panier.length === 0;
-   
-
-     
 }
 }
 
@@ -275,6 +290,28 @@ if (boutonVider) {
             afficherPanier();
             afficherCatalogue();
         }
+    });
+}
+const champCodePromo = document.querySelector<HTMLInputElement>("#code-promo");
+const boutonAppliquerPromo = document.querySelector<HTMLButtonElement>("#appliquer-promo");
+const messagePromo = document.querySelector<HTMLParagraphElement>("#message-promo");
+
+if (boutonAppliquerPromo && champCodePromo && messagePromo) {
+    boutonAppliquerPromo.addEventListener("click", () => {
+        const code = champCodePromo.value.trim().toUpperCase();
+
+        if (panier.length === 0) {
+            messagePromo.textContent = "Ajoutez d'abord un produit au panier.";
+            codePromoActif = false;
+        } else if (code === "TERANGA10") {
+            codePromoActif = true;
+            messagePromo.textContent = "Félicitations ! Vous bénéficiez de 10 % de réduction.";
+        } else {
+            codePromoActif = false;
+            messagePromo.textContent = "Code promotionnel invalide.";
+        }
+
+        afficherPanier();
     });
 }
 
